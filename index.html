@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Fath — Full-Stack Web Developer</title>
+  <meta name="description"
+    content="Award-winning full-stack developer crafting modern digital experiences with Laravel, PHP, JavaScript, and cutting-edge web technologies." />
+  <meta name="keywords" content="full-stack developer, web developer, portfolio, Laravel, PHP, JavaScript, freelance" />
+  <meta name="author" content="Al Fath" />
+  <meta name="theme-color" content="#09090B" />
+  <meta property="og:title" content="Al Fath — Full-Stack Web Developer" />
+  <meta property="og:description"
+    content="Building modern digital experiences with clean architecture and beautiful interfaces." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════ LOADER ═══════ -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">&lt;AF/&gt;</div>
+      <div class="loader-progress">
+        <div class="loader-progress-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+
+  <!-- ═══════ NOISE OVERLAY ═══════ -->
+  <div class="noise-overlay"></div>
+
+  <!-- ═══════ CURSOR ═══════ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ═══════ PARTICLES ═══════ -->
+  <canvas id="particles"></canvas>
+
+  <!-- ═══════ NAVIGATION ═══════ -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#hero" class="nav__logo magnetic" data-strength="20">
+        <span class="nav__logo-bracket">&lt;</span>AF<span class="nav__logo-bracket">/&gt;</span>
+      </a>
+
+      <div class="nav__menu" id="navMenu">
+        <a href="#hero" class="nav__link active" data-nav="hero">Home</a>
+        <a href="#about" class="nav__link" data-nav="about">About</a>
+        <a href="#skills" class="nav__link" data-nav="skills">Skills</a>
+        <a href="#projects" class="nav__link" data-nav="projects">Projects</a>
+        <a href="#experience" class="nav__link" data-nav="experience">Experience</a>
+        <a href="#contact" class="nav__link" data-nav="contact">Contact</a>
+        <div class="nav__indicator" id="navIndicator"></div>
+      </div>
+
+      <button class="nav__burger magnetic" id="navBurger" data-strength="15" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ═══════ MOBILE MENU ═══════ -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <div class="mobile-menu">
+      <a href="#hero" class="mobile-menu__link">Home</a>
+      <a href="#about" class="mobile-menu__link">About</a>
+      <a href="#skills" class="mobile-menu__link">Skills</a>
+      <a href="#projects" class="mobile-menu__link">Projects</a>
+      <a href="#experience" class="mobile-menu__link">Experience</a>
+      <a href="#contact" class="mobile-menu__link">Contact</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ═══════════════════════════════════════════
+         HERO
+         ═══════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <!-- Ambient lights -->
+      <div class="hero__ambient hero__ambient--blue"></div>
+      <div class="hero__ambient hero__ambient--red"></div>
+
+      <!-- Oversized background text -->
+      <div class="hero__bg-text" aria-hidden="true">DEVELOPER</div>
+
+      <div class="hero__container container">
+        <div class="hero__content">
+          <div class="hero__badge reveal-up" data-delay="0">
+            <span class="hero__badge-pulse"></span>
+            Open to opportunities
+          </div>
+
+          <h1 class="hero__title reveal-up" data-delay="100">
+            Building Modern<br />
+            <span class="hero__title-accent">Digital Experiences</span><span class="hero__title-dot">.</span>
+          </h1>
+
+          <p class="hero__desc reveal-up" data-delay="200">
+            I design and develop scalable web applications with clean architecture, beautiful interfaces, and
+            exceptional user experiences.
+          </p>
+
+          <div class="hero__actions reveal-up" data-delay="300">
+            <a href="#projects" class="btn btn--primary magnetic" data-strength="12">
+              <span class="btn__text">View My Work</span>
+              <i data-feather="arrow-right" class="btn__icon"></i>
+            </a>
+            <a href="#contact" class="btn btn--ghost magnetic" data-strength="12">
+              <span class="btn__text">Let's Talk</span>
+              <i data-feather="message-circle" class="btn__icon"></i>
+            </a>
+          </div>
+
+          <div class="hero__social reveal-up" data-delay="400">
+            <a href="https://github.com" target="_blank" rel="noopener" class="hero__social-link magnetic"
+              data-strength="20" aria-label="GitHub">
+              <i data-feather="github"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="hero__social-link magnetic"
+              data-strength="20" aria-label="LinkedIn">
+              <i data-feather="linkedin"></i>
+            </a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="hero__social-link magnetic"
+              data-strength="20" aria-label="WhatsApp">
+              <i data-feather="message-circle"></i>
+            </a>
+            <a href="mailto:hello@alfath.dev" class="hero__social-link magnetic" data-strength="20" aria-label="Email">
+              <i data-feather="mail"></i>
+            </a>
+            <div class="hero__social-line"></div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal-scale" data-delay="200">
+          <div class="hero__photo-wrapper">
+            <div class="hero__photo-glow"></div>
+            <div class="hero__photo-frame">
+              <img src="assets/profile.jpeg" alt="Al Fath" class="hero__photo" id="heroPhoto" />
+            </div>
+            <div class="hero__photo-ring"></div>
+          </div>
+
+          <!-- Floating tech badges -->
+          <div class="hero__badge-float hero__badge-float--1 float-anim" data-delay="500">
+            <svg viewBox="0 0 128 128" width="20" height="20">
+              <path fill="#FF2D20"
+                d="M27.271 30.72c-.736 0-1.473.186-2.128.572L4.772 43.333a4.252 4.252 0 00-2.127 3.68v24.118a4.25 4.25 0 002.127 3.681l20.371 12.04a4.252 4.252 0 004.253 0l20.372-12.04a4.25 4.25 0 002.127-3.68V47.013a4.252 4.252 0 00-2.127-3.681L29.397 31.292a4.238 4.238 0 00-2.126-.572z" />
+            </svg>
+            Laravel
+          </div>
+          <div class="hero__badge-float hero__badge-float--2 float-anim" data-delay="600">
+            <svg viewBox="0 0 128 128" width="20" height="20">
+              <path fill="#F7DF1E" d="M1.408 1.408h125.184v125.184H1.408z" />
+            </svg>
+            JavaScript
+          </div>
+          <div class="hero__badge-float hero__badge-float--3 float-anim" data-delay="700">
+            <svg viewBox="0 0 128 128" width="18" height="18">
+              <path fill="#6181B6"
+                d="M64 33.039C30.26 33.039 2.906 46.901 2.906 64S30.26 94.961 64 94.961 125.094 81.099 125.094 64 97.74 33.039 64 33.039z" />
+            </svg>
+            PHP
+          </div>
+          <div class="hero__badge-float hero__badge-float--4 float-anim" data-delay="800">
+            <svg viewBox="0 0 128 128" width="18" height="18">
+              <path fill="#4479A1" d="M116 72c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8z" />
+              <path fill="#4479A1" d="M64 0C28.7 0 0 28.7 0 64s28.7 64 64 64 64-28.7 64-64S99.3 0 64 0z" />
+            </svg>
+            MySQL
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll reveal-up" data-delay="600">
+        <div class="hero__scroll-line"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="about">
+      <div class="section__bg-text" aria-hidden="true">ABOUT</div>
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label reveal-up"><i data-feather="user" class="section__label-icon"></i>About Me</span>
+          <h2 class="section__title reveal-up" data-delay="100">Passionate about crafting<br /><span
+              class="text-gradient">digital excellence</span></h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__intro reveal-up" data-delay="150">
+            <p class="about__text">
+              I'm a Full-Stack Developer who transforms complex problems into elegant, user-centric digital solutions. I
+              believe great software is built at the intersection of clean code, thoughtful design, and relentless
+              attention to detail.
+            </p>
+          </div>
+
+          <div class="about__features">
+            <div class="feature-card reveal-up" data-delay="200">
+              <div class="feature-card__icon"><i data-feather="layout"></i></div>
+              <div class="feature-card__content">
+                <h4>Clean Architecture</h4>
+                <p>Scalable, maintainable codebases built on solid foundations</p>
+              </div>
+            </div>
+            <div class="feature-card reveal-up" data-delay="250">
+              <div class="feature-card__icon"><i data-feather="smartphone"></i></div>
+              <div class="feature-card__content">
+                <h4>Responsive Design</h4>
+                <p>Pixel-perfect experiences across every device and screen size</p>
+              </div>
+            </div>
+            <div class="feature-card reveal-up" data-delay="300">
+              <div class="feature-card__icon"><i data-feather="zap"></i></div>
+              <div class="feature-card__content">
+                <h4>Performance Optimization</h4>
+                <p>Lightning-fast load times and smooth runtime performance</p>
+              </div>
+            </div>
+            <div class="feature-card reveal-up" data-delay="350">
+              <div class="feature-card__icon"><i data-feather="server"></i></div>
+              <div class="feature-card__content">
+                <h4>REST API Integration</h4>
+                <p>Robust backend services with clean API architecture</p>
+              </div>
+            </div>
+            <div class="feature-card reveal-up" data-delay="400">
+              <div class="feature-card__icon"><i data-feather="pen-tool"></i></div>
+              <div class="feature-card__content">
+                <h4>UI/UX Focus</h4>
+                <p>Intuitive interfaces designed for exceptional user experience</p>
+              </div>
+            </div>
+            <div class="feature-card reveal-up" data-delay="450">
+              <div class="feature-card__icon"><i data-feather="code"></i></div>
+              <div class="feature-card__content">
+                <h4>Modern Technologies</h4>
+                <p>Cutting-edge tools and frameworks for future-proof solutions</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+          <div class="stat reveal-up" data-delay="200">
+            <span class="stat__number" data-count="15">0</span><span class="stat__suffix">+</span>
+            <span class="stat__label">Projects<br />Completed</span>
+          </div>
+          <div class="stat__divider reveal-up" data-delay="250"></div>
+          <div class="stat reveal-up" data-delay="300">
+            <span class="stat__number" data-count="2">0</span><span class="stat__suffix">+</span>
+            <span class="stat__label">Years<br />Learning</span>
+          </div>
+          <div class="stat__divider reveal-up" data-delay="350"></div>
+          <div class="stat reveal-up" data-delay="400">
+            <span class="stat__number" data-count="8">0</span><span class="stat__suffix">+</span>
+            <span class="stat__label">Technologies<br />Mastered</span>
+          </div>
+          <div class="stat__divider reveal-up" data-delay="450"></div>
+          <div class="stat reveal-up" data-delay="500">
+            <span class="stat__number" data-count="100">0</span><span class="stat__suffix">%</span>
+            <span class="stat__label">Commitment<br />&amp; Passion</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         SKILLS
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="skills">
+      <div class="section__bg-text" aria-hidden="true">SKILLS</div>
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label reveal-up"><i data-feather="cpu" class="section__label-icon"></i>Tech Stack</span>
+          <h2 class="section__title reveal-up" data-delay="100">Technologies I<br /><span class="text-gradient">work
+              with</span></h2>
+        </div>
+
+        <div class="skills__grid">
+          <div class="skill-card reveal-up" data-delay="100" style="--skill-accent: #E34F26;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#E34F26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z" />
+                  <path fill="#EF652A" d="M64 116.8l36.378-10.086 8.559-95.878H64z" />
+                  <path fill="#fff"
+                    d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z" />
+                  <path fill="#fff"
+                    d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">HTML5</span>
+            </div>
+            <p class="skill-card__desc">Semantic markup &amp; accessibility-first structure</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="95"></div>
+              </div>
+              <span class="skill-card__percent">95%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="150" style="--skill-accent: #1572B6;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543z" />
+                  <path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16z" />
+                  <path fill="#fff"
+                    d="M64.001 51.429H45.296l-1.302-14.585h20.007V23.435H27.538l.343 3.837 3.51 39.35h32.61zm0 35.559l-.061.017-15.756-4.254-1.008-11.297H33.787l1.981 22.199 28.17 7.813.063-.018z" />
+                  <path fill="#fff"
+                    d="M63.952 51.429v13.409h16.948l-1.597 17.849-15.351 4.146v14.075l28.218-7.82.207-2.325 3.234-36.233.335-3.101z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">CSS3</span>
+            </div>
+            <p class="skill-card__desc">Modern layouts, animations &amp; responsive design</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="90"></div>
+              </div>
+              <span class="skill-card__percent">90%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="200" style="--skill-accent: #F7DF1E;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#F7DF1E" d="M1.408 1.408h125.184v125.184H1.408z" />
+                  <path fill="#000"
+                    d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949l-9.569 5.526c1.083 2.475 2.564 3.613 4.631 5.878 9.922 9.922 34.922 9.462 39.396-5.544.162-.511 1.344-4.027.487-9.578zM67.184 15.847H54.931V72.8c0 12.243.57 13.556-1.096 15.801-2.701 3.902-8.82 2.714-11.826 1.548-3.068-1.536-4.618-3.716-6.404-6.841l-.048-.085-9.586 5.879c1.607 3.391 3.96 6.296 7.061 8.175 4.596 2.796 10.763 3.689 17.233 2.082 4.199-1.308 7.822-3.942 9.783-7.993 2.762-5.305 2.17-11.808 2.144-19.098l.063-56.441z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">JavaScript</span>
+            </div>
+            <p class="skill-card__desc">DOM manipulation, async patterns &amp; ES6+</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="85"></div>
+              </div>
+              <span class="skill-card__percent">85%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="250" style="--skill-accent: #777BB4;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#6181B6"
+                    d="M64 33.039C30.26 33.039 2.906 46.901 2.906 64S30.26 94.961 64 94.961 125.094 81.099 125.094 64 97.74 33.039 64 33.039zM48.103 70.032c-1.458 1.364-3.077 1.927-4.86 2.507-1.783.581-4.052.461-6.811.461h-6.253l-1.733 10h-7.301l6.515-34H41.7c4.224 0 7.305 1.215 9.242 3.432 1.937 2.217 2.519 5.364 1.747 9.337-.319 1.637-.856 3.159-1.614 4.515a15.118 15.118 0 01-2.972 3.748zM69.414 73l2.881-14.42c.328-1.688.132-2.913-.588-3.676s-2.09-1.145-4.084-1.145h-5.789l-3.639 19.241h-7.301l6.515-34h7.301l-1.733 9h6.873c3.517 0 5.993.718 7.435 2.285 1.442 1.567 1.833 3.958 1.174 7.254L75.878 73h-6.464zm26.539-2.968c-1.458 1.364-3.077 1.927-4.86 2.507-1.783.581-4.052.461-6.811.461h-6.253l-1.733 10h-7.301l6.515-34h14.04c4.224 0 7.305 1.215 9.242 3.432 1.937 2.217 2.519 5.364 1.747 9.337-.319 1.637-.856 3.159-1.614 4.515a15.118 15.118 0 01-2.972 3.748z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">PHP</span>
+            </div>
+            <p class="skill-card__desc">OOP, MVC patterns &amp; backend logic</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="88"></div>
+              </div>
+              <span class="skill-card__percent">88%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="300" style="--skill-accent: #FF2D20;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#FF2D20"
+                    d="M27.271 30.72c-.736 0-1.473.186-2.128.572L4.772 43.333a4.252 4.252 0 00-2.127 3.68v24.118a4.25 4.25 0 002.127 3.681l20.371 12.04a4.252 4.252 0 004.253 0l20.372-12.04a4.25 4.25 0 002.127-3.68V47.013a4.252 4.252 0 00-2.127-3.681L29.397 31.292a4.238 4.238 0 00-2.126-.572zm74.158 0a4.238 4.238 0 00-2.126.572L78.932 43.333a4.252 4.252 0 00-2.127 3.68v24.118a4.25 4.25 0 002.127 3.681l20.371 12.04a4.252 4.252 0 004.253 0l20.372-12.04a4.25 4.25 0 002.127-3.68V47.013a4.252 4.252 0 00-2.127-3.681L103.557 31.292a4.238 4.238 0 00-2.128-.572zM64.35 55.22c-.736 0-1.473.186-2.128.572L41.851 67.831a4.252 4.252 0 00-2.127 3.681v24.118a4.25 4.25 0 002.127 3.68L62.222 111.35a4.252 4.252 0 004.253 0l20.372-12.04a4.25 4.25 0 002.127-3.681V71.512a4.252 4.252 0 00-2.127-3.68L66.476 55.79a4.238 4.238 0 00-2.126-.572z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">Laravel</span>
+            </div>
+            <p class="skill-card__desc">Full-stack framework, Eloquent &amp; APIs</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="85"></div>
+              </div>
+              <span class="skill-card__percent">85%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="350" style="--skill-accent: #4479A1;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#4479A1"
+                    d="M116.948 97.807c-6.863-.187-12.104.452-16.585 2.341-1.273.537-3.305.552-3.513 2.147.7.733.808 1.829 1.365 2.731 1.07 1.727 2.876 4.04 4.488 5.239 1.762 1.312 3.577 2.715 5.465 3.844 3.352 2.005 7.103 3.148 10.326 5.155 1.901 1.184 3.79 2.679 5.644 3.985.921.649 1.539 1.664 2.674 2.093v-.241c-.615-.767-1.091-1.84-1.842-2.488-2.85-2.834-6.514-5.062-10.068-7.248-3.761-2.312-11.896-5.449-13.407-9.714l-.258-.047c2.597-.292 5.646-.608 8.105-1.361 4.07-1.089 7.703-1.397 11.933-2.488a65.77 65.77 0 003.743-1.167v-.736c-1.4-1.427-2.397-3.319-3.924-4.605-4.033-3.394-8.455-6.378-12.884-9.319-2.434-1.615-5.545-2.661-8.133-4.078-.902-.494-2.486-.753-3.079-1.513-1.413-1.804-2.175-4.146-3.18-6.303-2.132-4.571-4.214-9.584-6.065-14.371-1.264-3.266-2.088-6.498-3.626-9.534-7.373-14.562-15.305-23.367-27.592-32.013-2.618-1.84-5.767-2.561-9.086-3.502L46.4 3.87c-2.027-.754-3.97-2.954-5.804-3.996C34.76-3.27 23.79 2.625 19.345 6.54 13.22 11.876 8.235 18.783 5.026 27.076c-2.091 5.405-3.095 11.35-4.691 17.041l-2.674 9.55c-1.807 4.153-1.223 10.574-1.965 15.794-1.706 11.997.335 22.657 3.834 31.928 2.381 6.308 12.102 19.654 18.23 23.359 3.376 2.041 7.398 6.493 11.743 7.79v-.478c-2.073-2.362-5.284-4.042-7.56-6.34-2.965-2.993-5.551-6.561-7.896-10.075-6.544-9.802-12.342-25.735-10.905-40.926.47-4.947 1.378-9.837 2.89-14.33 1.155-3.435 4.227-13.904 2.674-17.062-1.292-3.286-5.511-4.183-7.722-6.35C7.25 28.746 16.95 17.67 21.82 14.197c3.072-2.19 9.832-6.866 14.352-4.023 2.342 1.472 2.736 5.28 3.924 8.126 1.249 2.992 2.27 6.232 3.767 9.076 1.01 1.917 2.108 3.933 3.382 5.622.79 1.048 2.148 1.514 2.425 3.132-1.36 1.905-1.44 4.868-2.207 7.27-3.453 10.827-2.151 24.27 2.833 32.26 1.529 2.453 5.13 7.729 10.01 5.698 4.268-1.778 3.317-7.288 4.536-12.167.276-1.103.106-1.913.637-2.674v.194l3.791 7.596c2.809 4.53 7.794 9.263 11.94 12.408 2.15 1.631 3.852 4.457 6.667 5.5v-.285h-.159c-.54-.852-1.38-1.202-2.091-1.848-1.661-1.514-3.504-3.389-4.84-5.149-3.839-5.063-7.226-10.621-10.23-16.397-.722-1.388-1.349-2.923-1.941-4.372-.237-.581-.237-1.459-.683-1.734-1.347 1.835-3.321 3.312-4.329 5.694-1.612 3.808-1.82 8.455-2.407 13.349-.352.093-.197.03-.396.148-3.005-.731-4.06-3.836-5.185-6.457-2.854-6.637-3.386-17.334-1.182-24.997.571-1.983 3.146-8.225 2.137-10.115-.508-1.773-2.17-2.802-3.079-4.185-1.124-1.709-2.251-3.963-3.065-5.856-2.143-4.98-3.157-10.556-5.416-15.571-1.071-2.378-2.879-4.782-4.375-7.013-1.65-2.462-3.498-4.274-4.848-7.148-.477-.982-1.126-2.553-.396-3.632.231-.677.534-.959 1.152-1.168 1.047-.825 3.963.275 5.022.773 2.805 1.32 5.147 2.569 7.5 4.363 1.131.861 2.273 2.531 3.69 2.952h1.629c2.551.586 5.403.178 7.778.927 4.185 1.321 7.939 3.37 11.288 5.553 10.2 6.646 18.548 16.109 24.239 27.409 .914 1.819 1.312 3.555 2.16 5.437 1.713 3.812 3.863 7.738 5.573 11.456 1.709 3.719 3.381 7.465 5.83 10.553 1.286 1.623 6.253 2.493 8.497 3.398 1.571.635 4.123 1.28 5.579 2.089 2.788 1.548 5.487 3.3 8.063 5.091 1.289.896 5.238 2.855 5.462 4.464z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">MySQL</span>
+            </div>
+            <p class="skill-card__desc">Database design, queries &amp; optimization</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="82"></div>
+              </div>
+              <span class="skill-card__percent">82%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="400" style="--skill-accent: #F05032;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#F05032"
+                    d="M124.742 58.378L69.625 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.685 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.462 6.607 2.293 9.993L87.42 55.529c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.578 48.044l-.048 33.757a9.64 9.64 0 012.689 1.91c3.779 3.779 3.779 9.896 0 13.678-3.779 3.783-9.904 3.783-13.679 0-3.778-3.782-3.778-9.899 0-13.678a9.613 9.613 0 013.576-2.356V47.583a9.628 9.628 0 01-3.576-2.356c-2.768-2.768-3.46-6.748-2.11-10.08L41.056 20.736 3.258 58.527c-3.174 3.179-3.174 8.32 0 11.499l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.868-54.868c3.174-3.176 3.174-8.327 0-11.501z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">Git</span>
+            </div>
+            <p class="skill-card__desc">Version control, branching &amp; collaboration</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="80"></div>
+              </div>
+              <span class="skill-card__percent">80%</span>
+            </div>
+          </div>
+
+          <div class="skill-card reveal-up" data-delay="450" style="--skill-accent: #06B6D4;">
+            <div class="skill-card__header">
+              <div class="skill-card__icon">
+                <svg viewBox="0 0 128 128">
+                  <path fill="#06B6D4"
+                    d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64z" />
+                </svg>
+              </div>
+              <span class="skill-card__name">TailwindCSS</span>
+            </div>
+            <p class="skill-card__desc">Utility-first styling &amp; rapid prototyping</p>
+            <div class="skill-card__level">
+              <div class="skill-card__bar">
+                <div class="skill-card__fill" data-level="88"></div>
+              </div>
+              <span class="skill-card__percent">88%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         PROJECTS
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="projects">
+      <div class="section__bg-text" aria-hidden="true">WORK</div>
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label reveal-up"><i data-feather="layers"
+              class="section__label-icon"></i>Projects</span>
+          <h2 class="section__title reveal-up" data-delay="100">Selected<br /><span class="text-gradient">case
+              studies</span></h2>
+        </div>
+
+        <div class="projects__grid">
+          <article class="project-card reveal-up" data-delay="100">
+            <div class="project-card__thumb">
+              <img src="assets/project1.jpg" alt="E-Commerce Platform" id="proj1Img" />
+              <div class="project-card__overlay">
+                <a href="https://github.com" target="_blank" rel="noopener" class="project-card__btn magnetic"
+                  data-strength="10">
+                  <i data-feather="github"></i><span>Code</span>
+                </a>
+                <a href="#" class="project-card__btn project-card__btn--primary magnetic" data-strength="10">
+                  <i data-feather="external-link"></i><span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category">Full-Stack Application</span>
+              <h3 class="project-card__title">E-Commerce Platform</h3>
+              <p class="project-card__desc">Full-featured shopping platform with payment integration, admin dashboard,
+                and real-time inventory management.</p>
+              <div class="project-card__stack">
+                <span>Laravel</span><span>MySQL</span><span>TailwindCSS</span><span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-delay="200">
+            <div class="project-card__thumb">
+              <img src="assets/project2.jpg" alt="Task Management App" id="proj2Img" />
+              <div class="project-card__overlay">
+                <a href="https://github.com" target="_blank" rel="noopener" class="project-card__btn magnetic"
+                  data-strength="10">
+                  <i data-feather="github"></i><span>Code</span>
+                </a>
+                <a href="#" class="project-card__btn project-card__btn--primary magnetic" data-strength="10">
+                  <i data-feather="external-link"></i><span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category">Productivity Tool</span>
+              <h3 class="project-card__title">Task Management App</h3>
+              <p class="project-card__desc">Collaborative project management tool with real-time updates, kanban boards,
+                and team workspace features.</p>
+              <div class="project-card__stack">
+                <span>PHP</span><span>JavaScript</span><span>MySQL</span><span>CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-delay="300">
+            <div class="project-card__thumb">
+              <img src="assets/project3.jpg" alt="Sport Center Booking" id="proj3Img" />
+              <div class="project-card__overlay">
+                <a href="https://github.com" target="_blank" rel="noopener" class="project-card__btn magnetic"
+                  data-strength="10">
+                  <i data-feather="github"></i><span>Code</span>
+                </a>
+                <a href="#" class="project-card__btn project-card__btn--primary magnetic" data-strength="10">
+                  <i data-feather="external-link"></i><span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category">Booking System</span>
+              <h3 class="project-card__title">Sport Center Booking</h3>
+              <p class="project-card__desc">Online reservation system for sport facilities with scheduling, payment
+                processing, and admin management panel.</p>
+              <div class="project-card__stack">
+                <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-delay="400">
+            <div class="project-card__thumb">
+              <img src="assets/project4.jpg" alt="Portfolio Website" id="proj4Img" />
+              <div class="project-card__overlay">
+                <a href="https://github.com" target="_blank" rel="noopener" class="project-card__btn magnetic"
+                  data-strength="10">
+                  <i data-feather="github"></i><span>Code</span>
+                </a>
+                <a href="#" class="project-card__btn project-card__btn--primary magnetic" data-strength="10">
+                  <i data-feather="external-link"></i><span>Live Demo</span>
+                </a>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__category">Personal Branding</span>
+              <h3 class="project-card__title">Developer Portfolio</h3>
+              <p class="project-card__desc">Modern animated portfolio with neo-brutalist design, particle effects,
+                cursor tracking, and premium interactions.</p>
+              <div class="project-card__stack">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         EXPERIENCE
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="experience">
+      <div class="section__bg-text" aria-hidden="true">PATH</div>
+      <div class="container">
+        <div class="section__header">
+          <span class="section__label reveal-up"><i data-feather="briefcase"
+              class="section__label-icon"></i>Experience</span>
+          <h2 class="section__title reveal-up" data-delay="100">My professional<br /><span
+              class="text-gradient">journey</span></h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__line" id="timelineLine">
+            <div class="timeline__line-fill" id="timelineFill"></div>
+          </div>
+
+          <div class="timeline__item reveal-up" data-delay="150">
+            <div class="timeline__dot">
+              <div class="timeline__dot-pulse"></div>
+            </div>
+            <div class="timeline__card">
+              <div class="timeline__meta">
+                <span class="timeline__date">2024 — Present</span>
+                <span class="timeline__type">Full-time</span>
+              </div>
+              <h3 class="timeline__role">Full-Stack Web Developer</h3>
+              <p class="timeline__company">Freelance</p>
+              <p class="timeline__desc">Building custom web applications for clients end-to-end. Delivering
+                high-quality, scalable solutions with Laravel, PHP, MySQL, and modern front-end technologies.</p>
+              <div class="timeline__tags">
+                <span>Laravel</span><span>PHP</span><span>MySQL</span><span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal-up" data-delay="250">
+            <div class="timeline__dot"></div>
+            <div class="timeline__card">
+              <div class="timeline__meta">
+                <span class="timeline__date">2023 — 2024</span>
+                <span class="timeline__type">Contract</span>
+              </div>
+              <h3 class="timeline__role">Junior Web Developer</h3>
+              <p class="timeline__company">Tech Startup</p>
+              <p class="timeline__desc">Developed and maintained web applications. Collaborated with design teams to
+                implement responsive, user-friendly interfaces and backend APIs.</p>
+              <div class="timeline__tags">
+                <span>PHP</span><span>Laravel</span><span>Git</span><span>CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal-up" data-delay="350">
+            <div class="timeline__dot"></div>
+            <div class="timeline__card">
+              <div class="timeline__meta">
+                <span class="timeline__date">2022 — 2023</span>
+                <span class="timeline__type">Internship</span>
+              </div>
+              <h3 class="timeline__role">Web Development Intern</h3>
+              <p class="timeline__company">Software Agency</p>
+              <p class="timeline__desc">Gained hands-on experience in full-stack development. Worked on production
+                projects, learned agile workflows, and sharpened problem-solving skills.</p>
+              <div class="timeline__tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT
+         ═══════════════════════════════════════════ -->
+    <section class="section section--contact" id="contact">
+      <div class="section__bg-text" aria-hidden="true">HELLO</div>
+      <div class="container">
+        <div class="contact__cta reveal-up">
+          <h2 class="contact__title">Let's Build Something<br /><span class="text-gradient">Amazing Together</span><span
+              class="hero__title-dot">.</span></h2>
+          <p class="contact__subtitle">Have a project in mind? I'd love to hear about it. Let's create something
+            remarkable.</p>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__channels">
+            <a href="mailto:hello@alfath.dev" class="contact__channel reveal-up" data-delay="100">
+              <div class="contact__channel-icon"><i data-feather="mail"></i></div>
+              <div class="contact__channel-info">
+                <span class="contact__channel-label">Email</span>
+                <span class="contact__channel-value">hello@alfath.dev</span>
+              </div>
+              <i data-feather="arrow-up-right" class="contact__channel-arrow"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact__channel reveal-up"
+              data-delay="200">
+              <div class="contact__channel-icon contact__channel-icon--blue"><i data-feather="linkedin"></i></div>
+              <div class="contact__channel-info">
+                <span class="contact__channel-label">LinkedIn</span>
+                <span class="contact__channel-value">Connect with me</span>
+              </div>
+              <i data-feather="arrow-up-right" class="contact__channel-arrow"></i>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener" class="contact__channel reveal-up"
+              data-delay="300">
+              <div class="contact__channel-icon"><i data-feather="github"></i></div>
+              <div class="contact__channel-info">
+                <span class="contact__channel-label">GitHub</span>
+                <span class="contact__channel-value">View repositories</span>
+              </div>
+              <i data-feather="arrow-up-right" class="contact__channel-arrow"></i>
+            </a>
+            <a href="https://wa.me/" target="_blank" rel="noopener" class="contact__channel reveal-up" data-delay="400">
+              <div class="contact__channel-icon contact__channel-icon--green"><i data-feather="message-circle"></i>
+              </div>
+              <div class="contact__channel-info">
+                <span class="contact__channel-label">WhatsApp</span>
+                <span class="contact__channel-value">Send a message</span>
+              </div>
+              <i data-feather="arrow-up-right" class="contact__channel-arrow"></i>
+            </a>
+          </div>
+
+          <form class="contact__form reveal-up" data-delay="200" id="contactForm">
+            <div class="form__row">
+              <div class="form__group">
+                <label for="name" class="form__label">Name</label>
+                <input type="text" id="name" class="form__input" placeholder="Your full name" required />
+              </div>
+              <div class="form__group">
+                <label for="email" class="form__label">Email</label>
+                <input type="email" id="email" class="form__input" placeholder="you@email.com" required />
+              </div>
+            </div>
+            <div class="form__group">
+              <label for="subject" class="form__label">Subject</label>
+              <input type="text" id="subject" class="form__input" placeholder="What's this about?" required />
+            </div>
+            <div class="form__group">
+              <label for="message" class="form__label">Message</label>
+              <textarea id="message" class="form__input form__textarea" placeholder="Tell me about your project..."
+                rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full magnetic" data-strength="8" id="submitBtn">
+              <span class="btn__text">Send Message</span>
+              <i data-feather="send" class="btn__icon"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="footer__logo">&lt;AF/&gt;</a>
+        <p class="footer__tagline">Crafted with passion using Laravel &amp; JavaScript</p>
+      </div>
+      <div class="footer__social">
+        <a href="https://github.com" target="_blank" rel="noopener" class="footer__social-link magnetic"
+          data-strength="15" aria-label="GitHub"><i data-feather="github"></i></a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer__social-link magnetic"
+          data-strength="15" aria-label="LinkedIn"><i data-feather="linkedin"></i></a>
+        <a href="https://wa.me/" target="_blank" rel="noopener" class="footer__social-link magnetic" data-strength="15"
+          aria-label="WhatsApp"><i data-feather="message-circle"></i></a>
+        <a href="mailto:hello@alfath.dev" class="footer__social-link magnetic" data-strength="15" aria-label="Email"><i
+            data-feather="mail"></i></a>
+      </div>
+      <p class="footer__copy">&copy; 2026 Al Fath. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
