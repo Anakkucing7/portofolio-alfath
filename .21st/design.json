@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Refitz Al Fathul Akbar",
+    "productType": "Software developer portfolio",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Motion",
+      "Lucide React"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css"
+    ],
+    "components": [
+      "src/main.tsx",
+      "src/components/ui/elias-author-hero.tsx",
+      "src/components/ui/elias-author-hero.css",
+      "src/Sections.tsx",
+      "src/sections.css"
+    ],
+    "assets": [
+      "assets"
+    ],
+    "instructions": [
+      ".21st/DESIGN.md"
+    ]
+  },
+  "design": {
+    "colorMode": "mixed",
+    "colors": {
+      "abyss": "#061525",
+      "deepOcean": "#0B3158",
+      "oceanBlue": "#0B61AD",
+      "azure": "#438FD1",
+      "glacier": "#D7EAF8",
+      "snow": "#F6FAFD"
+    },
+    "typography": {
+      "display": "Inter",
+      "body": "Figtree",
+      "mono": "IBM Plex Mono",
+      "signature": "La Belle Aurore"
+    },
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {
+      "easing": "cubic-bezier(.16, 1, .3, 1)"
+    },
+    "density": "editorial"
+  },
+  "components": {
+    "installed": [
+      "elias-author-hero"
+    ],
+    "preferredPrimitives": [
+      "Native links",
+      "Native buttons"
+    ],
+    "patterns": [
+      "Layered portrait",
+      "Project bookshelf",
+      "Developer notes"
+    ]
+  },
+  "constraints": {
+    "must": [
+      "Keep seven verified projects",
+      "Respect reduced motion and keyboard navigation"
+    ],
+    "avoid": [
+      "Fake metrics",
+      "Simulated project screenshots"
+    ]
+  },
+  "decisions": [
+    "Use Clevision’s React component with a centred editorial portrait and a fixed viewport cursor.",
+    "Use Oceanic Blue permanently with a stronger Ocean Blue for REFITZ and CTAs. Keep the Jakarta clock without a pulsing dot or pause button. Preserve the Elias animations, layout and original screenshots."
+  ],
+  "evidence": [
+    "https://21st.dev/@clevision/components/elias-author-hero",
+    "https://github.com/Anakkucing7/portofolio-alfath"
+  ]
+}
